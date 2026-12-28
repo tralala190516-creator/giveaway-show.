@@ -32,7 +32,7 @@ public final class Hud {
         int x = x(), y = State.hudY;
         List<String> names = new ArrayList<>(State.players.keySet());
         int shown = Math.min(7, names.size());
-        int h = 82 + shown * 11 + (names.size() > shown ? 12 : 0);
+        int h = 82 + shown * 13 + (names.size() > shown ? 12 : 0);
         g.fill(x, y, x + W, y + h, 0xCC101828);
         g.fill(x, y, x + W, y + 2, 0xFF33B5E5);
         g.text(font, "GIVEAWAY", x + 6, y + 7, 0xFF33B5E5);
@@ -62,11 +62,11 @@ public final class Hud {
             long age = (State.now() - State.players.get(name)) / 1000;
             String when = age < 3 ? "now" : age + "s";
             int slide = (int) Math.max(0, 30 - (State.now() - State.players.get(name)) / 8);
-            int rowY = y + 68 + i * 11;
-            Skins.head(g, Skins.resolve(name), x + 6 + slide, rowY - 1, 9);
-            g.text(font, name, x + 18 + slide, rowY, 0xFFFFFFFF);
+            int rowY = y + 68 + i * 13;
+            Skins.head(g, Skins.resolve(name), x + 6 + slide, rowY - 2, 11);
+            g.text(font, name, x + 20 + slide, rowY + 1, 0xFFFFFFFF);
             g.text(font, when, x + W - 6 - font.width(when), rowY, 0xFF9AA0A6);
         }
-        if (names.size() > shown) g.text(font, "+" + (names.size() - shown) + " more", x + 6, y + 70 + shown * 11, 0xFF9AA0A6);
+        if (names.size() > shown) g.text(font, "+" + (names.size() - shown) + " more", x + 6, y + 70 + shown * 13, 0xFF9AA0A6);
     }
 }

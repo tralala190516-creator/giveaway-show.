@@ -81,8 +81,10 @@ public final class Skins {
     public static void head(GuiGraphicsExtractor g, String name, int x, int y, int size) {
         Identifier id = get(name);
         if (id == null) {
-            g.fill(x, y, x + size, y + size, color(name));
-            g.fill(x, y + size - 2, x + size, y + size, 0x66000000);
+            // not downloaded yet: a dark square, never a coloured one
+            g.fill(x, y, x + size, y + size, 0xFF2A2F3A);
+            g.fill(x, y, x + size, y + 1, 0xFF3C4453);
+            g.centeredText(Minecraft.getInstance().font, "?", x + size / 2, y + size / 2 - 4, 0xFF9AA0A6);
             return;
         }
         g.blit(id, x, y, 0, 0, size, size, 8, 8);
