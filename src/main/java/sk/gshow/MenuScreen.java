@@ -21,6 +21,7 @@ public class MenuScreen extends Screen {
         button("Giveaways", cx - 154, 4, 100, () -> { tab = 0; rebuildWidgets(); });
         button("Tools", cx - 50, 4, 100, () -> { tab = 1; rebuildWidgets(); });
         button("Text to Screen", cx + 54, 4, 100, () -> { tab = 2; rebuildWidgets(); });
+        button("Auction", cx - 258, 4, 100, () -> minecraft.gui.setScreen(new AuctionScreen()));
         if (tab == 0) {
             for (int i = 0; i < State.GAMES.length; i++) {
                 final int index = i;

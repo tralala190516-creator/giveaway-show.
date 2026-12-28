@@ -32,14 +32,13 @@ public final class Games {
     }
 
     private static void head(int x, int y, String name, boolean dead) {
-        int hash = name.hashCode();
-        int shirt = dead ? 0xFF555555 : 0xFF000000 | (hash & 0x7F7F7F) | 0x404040;
-        g.fill(x - 5, y - 10, x + 5, y, dead ? 0xFF777777 : 0xFFD8A47F);
-        g.fill(x - 5, y - 10, x + 5, y - 7, dead ? 0xFF333333 : 0xFF4A2F1B);
-        g.fill(x - 3, y - 5, x - 1, y - 3, 0xFF222222);
-        g.fill(x + 1, y - 5, x + 3, y - 3, 0xFF222222);
-        g.fill(x - 5, y, x + 5, y + 8, shirt);
-        g.centeredText(font, name, x, y + 10, dead ? 0xFF888888 : 0xFFFFFFFF);
+        int size = 14;
+        Skins.head(g, Skins.resolve(name), x - size / 2, y - size, size);
+        if (dead) {
+            g.fill(x - size / 2, y - size, x + size / 2, y, 0x99FF3333);
+            g.centeredText(font, "x", x, y - size + 3, 0xFFFFFFFF);
+        }
+        g.centeredText(font, name, x, y + 2, dead ? 0xFF888888 : 0xFFFFFFFF);
     }
 
     private static int gridX(int i) {

@@ -26,7 +26,7 @@ public final class State {
     public static Phase phase = Phase.IDLE;
     public static int game, seconds = 60;
     public static String prize = "Elytra", twitch = "", youtubeVideo = "", youtubeKey = "", word = "";
-    public static String text = "", winner = "";
+    public static String text = "", winner = "", auctionWinner = "";
     public static boolean showText = false;
     public static int hudX = -1, hudY = 6, textX = 10, textY = 40;
     public static long joinStart, playStart, doneAt, seed;
@@ -58,9 +58,39 @@ public final class State {
         save();
     }
 
-    public static void join(String name) {
-        if (phase == Phase.JOINING && !name.isBlank()) players.putIfAbsent(name, now());
+    /** One entry per viewer: the same person joining twice never counts twice. */
+    public static synchronized boolean join(String name) {
+        String clean = name == null ? "" : name.trim();
+        if (phase != Phase.JOINING || clean.isEmpty()) return false;
+        String key = key(clean);
+        // a Minecraft nick and a Twitch nick of the same person must not both count
+        for (String existing : players.keySet()) {
+            if (key(existing).equals(key)) {
+                alias(existing, clean);
+                return false;
+            }
+        }
+        players.put(clean, now());
+        return true;
     }
+
+    /** Lower case, so MarexoOO and marexooo are one and the same viewer. */
+    private static String key(String name) {
+        String k = name.toLowerCase().replaceAll("[^a-z0-9_]", "");
+        for (String known : KNOWN_ALIASES) {
+            if (k.equals(known[0]) || k.equals(known[1])) return known[0];
+        }
+        return k;
+    }
+
+    private static void alias(String existing, String other) {
+        // remember that these two are one person, for the heads
+        Skins.link(existing, other);
+        Skins.get(other);
+    }
+
+    /** Pairs of names that belong to the same person. marexooo -> marexooo / marek. */
+    private static final String[][] KNOWN_ALIASES = {{"marexooo", "marek"}};
 
     /** One chat message from any platform. */
     public static void chat(String user, String message) {
@@ -75,6 +105,7 @@ public final class State {
             }
             return;
         }
+        if (Auction.chat(user, m)) return;
         String[] parts = m.split("\\s+");
         if (!parts[0].equalsIgnoreCase("!join")) return;
         boolean hasName = parts.length > 1 && parts[1].matches("[.]?[A-Za-z0-9_]{3,16}");

@@ -21,8 +21,12 @@ public class ShowMod implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (State.tick()) client.gui.setScreen(new ShowScreen());
             while (open.consumeClick()) {
-                boolean show = State.phase == State.Phase.PLAYING || State.phase == State.Phase.DONE;
-                client.gui.setScreen(show ? new ShowScreen() : new MenuScreen());
+                if (Auction.live) client.gui.setScreen(new AuctionLiveScreen());
+                else if (State.phase == State.Phase.PLAYING || State.phase == State.Phase.DONE) {
+                    client.gui.setScreen(new ShowScreen());
+                } else {
+                    client.gui.setScreen(new MenuScreen());
+                }
             }
         });
     }

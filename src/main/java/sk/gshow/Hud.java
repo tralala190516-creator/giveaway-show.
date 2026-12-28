@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /** Giveaway panel and custom text, drawn over the game. */
 public final class Hud {
-    public static final int W = 170;
+    public static final int W = 178;
 
     public static int x() {
         int screen = Minecraft.getInstance().getWindow().getGuiScaledWidth();
@@ -19,6 +19,7 @@ public final class Hud {
         Font font = Minecraft.getInstance().font;
         text(g, font);
         if (State.phase == State.Phase.JOINING) panel(g, font);
+        if (Auction.live || !State.auctionWinner.isEmpty()) AuctionHud.render(g);
     }
 
     public static void text(GuiGraphicsExtractor g, Font font) {
@@ -61,8 +62,10 @@ public final class Hud {
             long age = (State.now() - State.players.get(name)) / 1000;
             String when = age < 3 ? "now" : age + "s";
             int slide = (int) Math.max(0, 30 - (State.now() - State.players.get(name)) / 8);
-            g.text(font, name, x + 6 + slide, y + 68 + i * 11, 0xFFFFFFFF);
-            g.text(font, when, x + W - 6 - font.width(when), y + 68 + i * 11, 0xFF9AA0A6);
+            int rowY = y + 68 + i * 11;
+            Skins.head(g, Skins.resolve(name), x + 6 + slide, rowY - 1, 9);
+            g.text(font, name, x + 18 + slide, rowY, 0xFFFFFFFF);
+            g.text(font, when, x + W - 6 - font.width(when), rowY, 0xFF9AA0A6);
         }
         if (names.size() > shown) g.text(font, "+" + (names.size() - shown) + " more", x + 6, y + 70 + shown * 11, 0xFF9AA0A6);
     }
