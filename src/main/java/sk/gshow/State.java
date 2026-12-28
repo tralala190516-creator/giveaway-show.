@@ -77,7 +77,7 @@ public final class State {
     /** Lower case, so MarexoOO and marexooo are one and the same viewer. */
     private static String key(String name) {
         String k = name.toLowerCase().replaceAll("[^a-z0-9_]", "");
-        for (String known : KNOWN_ALIASES) {
+        for (String[] known : KNOWN_ALIASES) {
             if (k.equals(known[0]) || k.equals(known[1])) return known[0];
         }
         return k;

@@ -118,8 +118,9 @@ public final class Skins {
             for (int x = 0; x < 8; x++) {
                 int face = skin.getPixel(x + 8, y + 8);
                 int hat = skin.getPixel(x + 40, y + 8);
-                boolean hatVisible = skin.getAlpha(hat) > 10;
-                out.setPixel(x, y, hatVisible ? hat : face);
+                // pixel vracia farbu v ARGB, priehladnost je v hornej osmici bitov
+                int alpha = (hat >>> 24) & 0xFF;
+                out.setPixel(x, y, alpha > 10 ? hat : face);
             }
         }
         return out;
