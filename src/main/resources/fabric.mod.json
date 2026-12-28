@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "gshow",
+  "version": "1.0.0",
+  "name": "Giveaway Show",
+  "environment": "client",
+  "entrypoints": { "client": ["sk.gshow.ShowMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}
