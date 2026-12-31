@@ -63,8 +63,8 @@ public final class Hud {
             String when = age < 3 ? "now" : age + "s";
             int slide = (int) Math.max(0, 30 - (State.now() - State.players.get(name)) / 8);
             int rowY = y + 68 + i * 13;
-            Skins.head(g, Skins.resolve(name), x + 6 + slide, rowY - 2, 11);
-            g.text(font, name, x + 20 + slide, rowY + 1, 0xFFFFFFFF);
+            g.fill(x + 4 + slide, rowY, x + 7 + slide, rowY + 7, Skins.color(name));
+            g.text(font, name, x + 11 + slide, rowY + 1, 0xFFFFFFFF);
             g.text(font, when, x + W - 6 - font.width(when), rowY, 0xFF9AA0A6);
         }
         if (names.size() > shown) g.text(font, "+" + (names.size() - shown) + " more", x + 6, y + 70 + shown * 13, 0xFF9AA0A6);

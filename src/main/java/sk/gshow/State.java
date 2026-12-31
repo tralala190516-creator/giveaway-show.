@@ -19,7 +19,8 @@ public final class State {
     public static final String[] GAMES = {
         "Instant Draw", "Spin the Wheel", "Escape the Police", "Floor is Lava", "Boat Racing",
         "Horse Racing", "Balloon Racing", "Hide and Seek", "Meteor Shower", "TNT Rain",
-        "Last to Stand", "Red Light Green Light", "Dalgona (Squid Game)", "Sumo", "Guess the Drawing"
+        "Last to Stand", "Red Light Green Light", "Dalgona (Squid Game)", "Sumo", "Guess the Drawing",
+        "Spleef", "Anvil Drop", "Lava Rising", "Block Shuffle", "Ice Boat Race", "Zombie Horde", "One Block"
     };
     public static final int GUESS = 14;
 

@@ -30,7 +30,6 @@ public class ShowScreen extends Screen {
         g.pose().scale(scale, scale);
         g.centeredText(font, State.winner, 0, 0, (since / 200) % 2 == 0 ? 0xFFFFD700 : 0xFFFFFFFF);
         g.pose().popMatrix();
-        Skins.head(g, Skins.resolve(State.winner), width / 2 - 60, height / 2 - 10, 20);
         g.centeredText(font, "WINS " + State.prize + "!", width / 2, height / 2 + 18, 0xFF55FF55);
         g.centeredText(font, "Press ESC to close, K to reopen", width / 2, height - 12, 0xFF777777);
     }

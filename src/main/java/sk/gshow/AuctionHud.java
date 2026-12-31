@@ -37,7 +37,7 @@ public final class AuctionHud {
                 ? "no bids yet"
                 : Auction.money(Auction.topBid) + "  " + Auction.topBidder;
         g.text(font, top, x + 52, y + 45, 0xFFFFD700);
-        if (!Auction.topBidder.isEmpty()) Skins.head(g, Skins.resolve(Auction.topBidder), x + w - 20, y + 43, 12);
+
 
         int bar = (int) ((w - 12) * p);
         g.fill(x + 6, y + 58, x + w - 6, y + 60, 0xFF2A2A38);
