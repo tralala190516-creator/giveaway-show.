@@ -23,33 +23,38 @@ public class MenuScreen extends Screen {
         button("Text to Screen", cx + 54, 4, 100, () -> { tab = 2; rebuildWidgets(); });
         button("Auction", cx - 258, 4, 100, () -> minecraft.gui.setScreen(new AuctionScreen()));
         if (tab == 0) {
+            int rows = (State.GAMES.length + 2) / 3;
             for (int i = 0; i < State.GAMES.length; i++) {
                 final int index = i;
                 button((i == State.game ? "> " : "") + State.GAMES[i], cx - 154 + (i % 3) * 104, 28 + (i / 3) * 20, 100,
                         () -> { State.game = index; rebuildWidgets(); });
             }
-            field(cx - 104, 132, 130, State.prize, v -> State.prize = v);
-            button("Time: " + State.seconds + "s", cx + 30, 132, 60, () -> {
+            // ovladanie az pod vsetkymi hrami
+            int y1 = 28 + rows * 20 + 10;
+            int y2 = y1 + 24;
+            int y3 = y2 + 24;
+            field(cx - 104, y1, 130, State.prize, v -> State.prize = v);
+            button("Time: " + State.seconds + "s", cx + 30, y1, 60, () -> {
                 State.seconds = State.seconds >= 300 ? 15 : State.seconds + 15;
                 rebuildWidgets();
             });
-            button("START", cx + 94, 132, 60, () -> {
+            button("START", cx + 94, y1, 60, () -> {
                 State.start();
                 minecraft.gui.setScreen(State.game == State.GUESS ? new CanvasScreen() : null);
             });
-            field(cx - 104, 156, 130, manual, v -> manual = v);
-            button("Add player", cx + 30, 156, 60, () -> { State.join(manual.trim()); rebuildWidgets(); });
-            button("Draw now", cx + 94, 156, 60, () -> {
+            field(cx - 104, y2, 130, manual, v -> manual = v);
+            button("Add player", cx + 30, y2, 60, () -> { State.join(manual.trim()); rebuildWidgets(); });
+            button("Draw now", cx + 94, y2, 60, () -> {
                 if (State.phase == State.Phase.JOINING && State.game != State.GUESS) {
                     State.draw();
                     minecraft.gui.setScreen(new ShowScreen());
                 }
             });
-            button("Cancel", cx + 94, 180, 60, State::stop);
             if (State.game == State.GUESS) {
-                field(cx - 104, 180, 130, State.word, v -> State.word = v);
-                button("Canvas", cx + 30, 180, 60, () -> minecraft.gui.setScreen(new CanvasScreen()));
+                field(cx - 104, y3, 130, State.word, v -> State.word = v);
+                button("Canvas", cx + 30, y3, 60, () -> minecraft.gui.setScreen(new CanvasScreen()));
             }
+            button("Cancel", cx + 94, y3, 60, State::stop);
         } else if (tab == 1) {
             field(cx - 60, 32, 130, State.twitch, v -> State.twitch = v);
             button("Connect Twitch", cx + 74, 32, 100, () -> { Chat.twitch(State.twitch); State.save(); });
@@ -90,10 +95,15 @@ public class MenuScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         super.extractRenderState(g, mouseX, mouseY, delta);
         int cx = width / 2;
+        // hlavicka modu: vygenerovana hlava Marexooo
+        g.blit(Skins.HERO, cx - 178, 30, 0, 0, 22, 22, 22, 22);
+        g.text(font, "SHOW LIVE", cx - 150, 37, 0xFFFFD700);
         if (tab == 0) {
-            g.text(font, "Prize", cx - 150, 137, 0xFFFFFFFF);
-            g.text(font, "Name", cx - 150, 161, 0xFFFFFFFF);
-            if (State.game == State.GUESS) g.text(font, "Word", cx - 150, 185, 0xFFFFFFFF);
+            int rows = (State.GAMES.length + 2) / 3;
+            int y1 = 28 + rows * 20 + 10;
+            g.text(font, "Prize", cx - 150, y1 + 5, 0xFFFFFFFF);
+            g.text(font, "Name", cx - 150, y1 + 29, 0xFFFFFFFF);
+            if (State.game == State.GUESS) g.text(font, "Word", cx - 150, y1 + 53, 0xFFFFFFFF);
         } else if (tab == 1) {
             g.text(font, "Channel", cx - 154, 37, 0xFFFFFFFF);
             g.text(font, "YT live link", cx - 154, 65, 0xFFFFFFFF);

@@ -27,7 +27,9 @@ public final class Skins {
     private static final Map<String, Identifier> READY = new HashMap<>();
     private static final Map<String, Boolean> LOADING = new HashMap<>();
     /** Bundled heads: name -> file in assets/gshow/skin/name.png */
-    private static final String[] BUNDLED = {"marexooo", "marek", "marexooo1"};
+    private static final String[] BUNDLED = {"marexooo"};
+    /** Vygenerovana hlava Marexooo, kreslena do modu. */
+    public static final Identifier HERO = Identifier.fromNamespaceAndPath("gshow", "textures/marexooo.png");
 
     private Skins() { }
 
