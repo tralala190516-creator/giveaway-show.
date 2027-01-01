@@ -40,7 +40,7 @@ public final class Arena {
             }
         }
         // rail around the edge, so it reads as a stage
-        BlockState edge = Blocks.ORANGE_WOOL.defaultBlockState();
+        BlockState edge = Blocks.BRICKS.defaultBlockState();
         for (int i = -size; i <= size; i++) {
             set(mc, base.offset(i, 0, -size - 1), edge);
             set(mc, base.offset(i, 0, size + 1), edge);
