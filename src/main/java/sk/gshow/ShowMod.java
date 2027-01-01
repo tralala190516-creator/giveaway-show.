@@ -19,7 +19,11 @@ public class ShowMod implements ClientModInitializer {
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
                 Identifier.fromNamespaceAndPath("gshow", "hud"), (graphics, delta) -> Hud.render(graphics));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (State.tick()) client.gui.setScreen(new ShowScreen());
+            if (State.tick()) {
+                Arena.build();
+                client.gui.setScreen(new ShowScreen());
+            }
+            if (State.phase == State.Phase.IDLE) Arena.clear();
             while (open.consumeClick()) {
                 if (Auction.live) client.gui.setScreen(new AuctionLiveScreen());
                 else if (State.phase == State.Phase.PLAYING || State.phase == State.Phase.DONE) {

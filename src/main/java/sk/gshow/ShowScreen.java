@@ -37,6 +37,7 @@ public class ShowScreen extends Screen {
 
     @Override
     public void onClose() {
+        Arena.clear();
         if (State.phase == State.Phase.DONE) State.phase = State.Phase.IDLE;
         super.onClose();
     }

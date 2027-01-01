@@ -47,6 +47,7 @@ public class MenuScreen extends Screen {
             button("Draw now", cx + 94, y2, 60, () -> {
                 if (State.phase == State.Phase.JOINING && State.game != State.GUESS) {
                     State.draw();
+                    Arena.build();
                     minecraft.gui.setScreen(new ShowScreen());
                 }
             });
