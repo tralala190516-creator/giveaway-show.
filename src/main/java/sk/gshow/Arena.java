@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +31,7 @@ public final class Arena {
             case 4, 5, 19 -> Blocks.BLUE_ICE.defaultBlockState();
             case 13, 21 -> Blocks.STONE_BRICKS.defaultBlockState();
             case 16 -> Blocks.DEEPSLATE_TILES.defaultBlockState();
-            default -> Blocks.WHITE_CONCRETE.defaultBlockState();
+            default -> Blocks.QUARTZ_BLOCK.defaultBlockState();
         };
         int size = 8;
         for (int x = -size; x <= size; x++) {
@@ -41,7 +40,7 @@ public final class Arena {
             }
         }
         // rail around the edge, so it reads as a stage
-        BlockState edge = Blocks.ORANGE_CONCRETE.defaultBlockState();
+        BlockState edge = Blocks.ORANGE_TERRACOTTA.defaultBlockState();
         for (int i = -size; i <= size; i++) {
             set(mc, base.offset(i, 0, -size - 1), edge);
             set(mc, base.offset(i, 0, size + 1), edge);
@@ -58,7 +57,7 @@ public final class Arena {
     }
 
     private static void stand(Minecraft mc, BlockPos pos, String name) {
-        ArmorStand stand = new ArmorStand(EntityType.ARMOR_STAND, mc.level);
+        ArmorStand stand = new ArmorStand(mc.level, 0, 0, 0);
         stand.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         stand.setCustomName(Component.literal(name));
         stand.setCustomNameVisible(true);
